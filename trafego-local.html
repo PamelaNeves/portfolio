@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pamela Javiel | Lokales Marketing</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --bg-card: #15141c;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-main: #ffffff;
+            --text-muted: #c5c5d0;
+            --border-gold: rgba(212, 175, 55, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(11, 12, 16, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(243, 229, 171, 0.12) 0%, rgba(11, 12, 16, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .decor-star {
+            position: absolute;
+            width: 30px;
+            height: auto;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+            animation: pulseStar 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .star-1 { top: 160px; left: 10%; width: 26px; animation-delay: 0s; }
+        .star-2 { top: 450px; right: 8%; width: 28px; animation-delay: 1.2s; }
+        .star-3 { top: 850px; left: 12%; width: 30px; animation-delay: 0.6s; }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            z-index: 1000;
+        }
+
+        .logo-img { height: 65px; width: auto; object-fit: contain; }
+
+        .site-nav { display: flex; gap: 20px; }
+
+        .site-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color 0.3s ease;
+        }
+
+        .site-nav a:hover, .site-nav a.active { color: var(--gold); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(11, 12, 16, 0.8);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .carousel-prev-btn { left: 35px; }
+        .carousel-next-btn { right: 35px; }
+
+        .carousel-nav-btn:hover {
+            background: var(--gold);
+            color: #0b0c10;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 150px 20px 80px 20px;
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-tag {
+            font-size: 0.82rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 35px 0;
+            width: 100%;
+        }
+
+        .health-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .health-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .health-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .health-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .strategy-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 20px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .strategy-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .strategy-list { display: flex; flex-direction: column; gap: 15px; }
+
+        .strategy-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.98rem;
+            color: var(--text-muted);
+        }
+
+        .strategy-item strong { color: var(--text-main); }
+        .strategy-item::before { content: '✦'; color: var(--gold); font-size: 0.9rem; margin-top: 2px; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            z-index: 2;
+            background: var(--bg-dark);
+        }
+
+        .mobile-nav-bar { display: none; }
+
+        @media (max-width: 900px) {
+            .hamburger { display: flex; }
+            .carousel-prev-btn, .carousel-next-btn { display: none !important; }
+            .decor-star { display: none !important; }
+
+            .site-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(11, 12, 16, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: right 0.4s ease;
+                border-left: 1px solid rgba(212, 175, 55, 0.2);
+                z-index: 1050;
+            }
+
+            .site-nav.active { right: 0; }
+            .site-nav a { font-size: 1rem; letter-spacing: 2px; }
+
+            .content-section { padding-top: 140px; padding-bottom: 100px; }
+            
+            .mobile-nav-bar {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: 35px;
+                padding: 10px 0;
+                width: 100%;
+            }
+            .mobile-nav-btn {
+                background: var(--bg-card);
+                border: 1px solid var(--gold);
+                color: var(--gold);
+                padding: 12px 20px;
+                border-radius: 30px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-decoration: none;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                text-align: center;
+                flex: 1;
+            }
+
+            .health-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="estrela.png" alt="" class="decor-star star-1" onerror="this.style.display='none';">
+    <img src="estrela.png" alt="" class="decor-star star-2" onerror="this.style.display='none';">
+    <img src="estrela.png" alt="" class="decor-star star-3" onerror="this.style.display='none';">
+
+    <header>
+        <a href="index.html">
+            <img src="logo.png" alt="Pamela Javiel - Digitale Strategin" class="logo-img">
+        </a>
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Startseite</a>
+            <a href="sobre.html">Über mich</a>
+            <a href="trafego-local.html" class="active">Lokales Marketing</a>
+            <a href="projetos.html">Infoprodukte & Ads</a>
+            <a href="depoimentos.html">Referenzen</a>
+            <a href="contato.html">Kontakt</a>
+        </nav>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menü">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <a href="sobre.html" class="carousel-nav-btn carousel-prev-btn" title="Vorherige Seite (Über mich)">&#10094;</a>
+    <a href="projetos.html" class="carousel-nav-btn carousel-next-btn" title="Nächste Seite (Infoprodukte)">&#10095;</a>
+
+    <main class="content-section">
+        <div class="section-tag">Performance Marketing für Gesundheit & Wellness</div>
+        <h2>Ärzte, Psychologen & Spezialisten</h2>
+        <p>
+            Präzise zielgerichtete Paid-Traffic-Kampagnen mit Fokus auf qualifizierte Terminvereinbarungen und Anfragen für Praxen und medizinische Dienstleistungen.
+        </p>
+
+        <div class="health-grid">
+            <div class="health-card">
+                <h4>🩺 Ärzte & Kliniken</h4>
+                <p>Strukturierte Kampagnen zur Gewinnung von Patienten für Konsultationen, Untersuchungen und spezialisierte medizinische Leistungen.</p>
+            </div>
+            <div class="health-card">
+                <h4>🧠 Psychologen & Therapeuten</h4>
+                <p>Ein humanisierter und strategischer Ansatz zur Auslastung der Praxis (online oder vor Ort) mit Fokus auf die Anliegen der Patienten.</p>
+            </div>
+            <div class="health-card">
+                <h4>🥗 Ernährungsberater & Coaches</h4>
+                <p>Gewinnung von Klienten für Ernährungsberatung und Gesundheits-Coaching durch zielgerichtete Performance-Anzeigen.</p>
+            </div>
+        </div>
+
+        <div class="strategy-box">
+            <h3>Paid Traffic Management & Creatives</h3>
+            <div class="strategy-list">
+                <div class="strategy-item">
+                    <div><strong>Performance Management:</strong> Erweiterte Strukturierung von Kampagnen auf Meta Ads und Google Ads mit Fokus auf ROI und Conversion.</div>
+                </div>
+                <div class="strategy-item">
+                    <div><strong>Tracking & Analytics:</strong> Präzise Einrichtung von Google Tag Manager und Google Analytics zur Messung aller Conversions.</div>
+                </div>
+                <div class="strategy-item">
+                    <div><strong>Content & Creatives:</strong> Komplette Erstellung aller Werbemittel, Videoskripte und Grafiken mit Canva und Figma.</div>
+                </div>
+                <div class="strategy-item">
+                    <div><strong>Reporting & Ausrichtung:</strong> Wöchentliche Performance-Berichte und strategische Abstimmungsgespräche.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-nav-bar">
+            <a href="sobre.html" class="mobile-nav-btn">&#10094; Zurück</a>
+            <a href="projetos.html" class="mobile-nav-btn">Weiter &#10095;</a>
+        </div>
+    </main>
+
+    <footer>
+        PAMELA JAVIEL © 2026 — ALLE RECHTE VORBEHALTEN
+    </footer>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const siteNav = document.getElementById('siteNav');
+
+        hamburgerBtn.addEventListener('click', () => {
+            siteNav.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.site-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                siteNav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
