@@ -233,6 +233,55 @@
             line-height: 1.7;
         }
 
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .gallery-card-body {
+            padding: 18px;
+        }
+
+        .gallery-card-title {
+            font-size: 0.95rem;
+            margin: 0 0 6px 0;
+            text-align: left;
+            color: var(--gold);
+        }
+
+        .gallery-card-text {
+            font-size: 0.85rem;
+            margin: 0;
+            text-align: left;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
         footer {
             text-align: center;
             padding: 30px;
@@ -352,6 +401,41 @@
             <div class="project-card">
                 <h4>✍️ Skripte & Creatives</h4>
                 <p>Entwicklung von überzeugenden Videoskripten, Werbeanzeigen und Creatives, die das Publikum fesseln und zum Kauf anregen.</p>
+            </div>
+        </div>
+
+        <div class="section-tag" style="margin-top: 60px;">Arbeitsproben</div>
+        <h2 style="font-size: 2.2rem;">Einblicke in meine Arbeit</h2>
+        <p>
+            Praxisbeispiel eines kompletten Infoprodukt-Funnels („Do Colo ao Berço“): von der Lead-Erfassung über das Checkout-Design bis hin zum Mitgliederbereich.
+        </p>
+
+        <div class="gallery-grid">
+            <!-- Print 1: Página de Captura -->
+            <div class="gallery-card">
+                <img src="print-antes.png" alt="Lead-Erfassung & Funnel-Seite">
+                <div class="gallery-card-body">
+                    <p class="gallery-card-title"><strong>Lead-Erfassung & Funnel</strong></p>
+                    <p class="gallery-card-text">Aufbau einer personalisierten Lead-Seite mit klarem Call-to-Action zur Steigerung der E-Mail- und WhatsApp-Anmeldungen.</p>
+                </div>
+            </div>
+
+            <!-- Print 2: Checkout -->
+            <div class="gallery-card">
+                <img src="print-checkout.jpg" alt="Conversion-optimierter Checkout">
+                <div class="gallery-card-body">
+                    <p class="gallery-card-title"><strong>Checkout & CRO-Design</strong></p>
+                    <p class="gallery-card-text">Visuelle Gestaltung der Bezahlseite mit Angebots-Highlights, Vertrauenselementen und Garantie-Badges für höhere Conversions.</p>
+                </div>
+            </div>
+
+            <!-- Print 3: Área de Membros -->
+            <div class="gallery-card">
+                <img src="print-membros.jpg" alt="Kiwify Mitgliederbereich">
+                <div class="gallery-card-body">
+                    <p class="gallery-card-title"><strong>Mitgliederbereich (Kiwify)</strong></p>
+                    <p class="gallery-card-text">Komplette Einrichtung des Kursbereichs inklusive einheitlichem Cover-Design und übersichtlicher Modulstruktur.</p>
+                </div>
             </div>
         </div>
 

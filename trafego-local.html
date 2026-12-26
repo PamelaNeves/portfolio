@@ -261,6 +261,34 @@
         .strategy-item strong { color: var(--text-main); }
         .strategy-item::before { content: '✦'; color: var(--gold); font-size: 0.9rem; margin-top: 2px; }
 
+        .carousel-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .carousel-slide-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .carousel-slide-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .carousel-slide-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         footer {
             text-align: center;
             padding: 30px;
@@ -326,6 +354,11 @@
             }
 
             .health-grid { grid-template-columns: 1fr; }
+            .carousel-showcase { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 550px) {
+            .carousel-showcase { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -394,6 +427,33 @@
                 <div class="strategy-item">
                     <div><strong>Reporting & Ausrichtung:</strong> Wöchentliche Performance-Berichte und strategische Abstimmungsgespräche.</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="section-tag" style="margin-top: 60px;">Arbeitsprobe • Social Media Content</div>
+        <h2 style="font-size: 2.2rem;">Instagram-Karussell (Beispiel)</h2>
+        <p>
+            Beispiel für strategischen Social-Media-Content im Bereich Performance-Marketing für Arztpraxen: visuelles Storytelling von der Problemstellung bis zur Landingpage-Lösung (Originaltext auf Portugiesisch).
+        </p>
+
+        <div class="carousel-showcase">
+            <div class="carousel-slide-card">
+                <img src="1_2.png" alt="Karussell Slide 1">
+            </div>
+            <div class="carousel-slide-card">
+                <img src="2_2.png" alt="Karussell Slide 2">
+            </div>
+            <div class="carousel-slide-card">
+                <img src="3_2.png" alt="Karussell Slide 3">
+            </div>
+            <div class="carousel-slide-card">
+                <img src="4_2.png" alt="Karussell Slide 4">
+            </div>
+            <div class="carousel-slide-card">
+                <img src="5_2.png" alt="Karussell Slide 5">
+            </div>
+            <div class="carousel-slide-card">
+                <img src="6_2.png" alt="Karussell Slide 6">
             </div>
         </div>
 
